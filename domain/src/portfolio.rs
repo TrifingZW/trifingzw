@@ -7,6 +7,8 @@ use crate::{ExternalLink, content::is_visible};
 /// 作品集条目
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PortfolioItem {
+    /// 持久化主键；仅用于管理端定位
+    pub id: i64,
     /// URL 标识
     pub slug: String,
     /// 标题

@@ -245,40 +245,48 @@ pub struct HomeContent {
 /// 读取站点资料
 #[server]
 pub async fn get_site_profile() -> Result<SiteProfileDto, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
+    let profile = infra::content::get_site_profile(&pool).await.into_server_fn()?;
 
-    Ok(map_site(store.site()))
+    Ok(map_site(&profile))
 }
 
 /// 读取主页聚合数据
 #[server]
 pub async fn get_home_content() -> Result<HomeContent, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
+    let site = infra::content::get_site_profile(&pool).await.into_server_fn()?;
+    let articles = infra::content::list_articles(&pool, now).await.into_server_fn()?;
+    let portfolio = infra::content::list_featured_portfolio(&pool, now).await.into_server_fn()?;
+    let projects = infra::content::list_featured_projects(&pool, now).await.into_server_fn()?;
 
     Ok(HomeContent {
-        site: map_site(store.site()),
-        articles: store.latest_articles(now).into_iter().map(map_article_summary).collect(),
-        portfolio: store.featured_portfolio(now).into_iter().map(map_portfolio_summary).collect(),
-        projects: store.featured_projects(now).into_iter().map(map_project_summary).collect(),
+        site: map_site(&site),
+        articles: articles.iter().take(3).map(map_article_summary).collect(),
+        portfolio: portfolio.iter().map(map_portfolio_summary).collect(),
+        projects: projects.iter().map(map_project_summary).collect(),
     })
 }
 
 /// 读取文章列表
 #[server]
 pub async fn list_articles() -> Result<Vec<ArticleSummary>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
+    let articles = infra::content::list_articles(&pool, now).await.into_server_fn()?;
 
-    Ok(store.articles(now).into_iter().map(map_article_summary).collect())
+    Ok(articles.iter().map(map_article_summary).collect())
 }
 
 /// 读取文章详情
 #[server]
 pub async fn get_article(slug: String) -> Result<Option<ArticleDetail>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
-    let Some(article) = store.article(&slug, now) else {
+    let Some(article) =
+        infra::content::get_article_by_slug(&pool, &slug, now).await.into_server_fn()?
+    else {
         return Ok(None);
     };
 
@@ -297,21 +305,25 @@ pub async fn get_article(slug: String) -> Result<Option<ArticleDetail>, ServerFn
 /// 读取文档目录
 #[server]
 pub async fn list_docs() -> Result<Vec<DocSection>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
+    let docs = infra::content::list_docs(&pool, now).await.into_server_fn()?;
 
-    Ok(map_doc_sections(&store, now))
+    Ok(map_doc_sections(&docs))
 }
 
 /// 读取文档详情与导航
 #[server]
 pub async fn get_doc(slug: String) -> Result<Option<DocPage>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
-    let Some(doc) = store.doc(&slug, now) else {
+    let docs = infra::content::list_docs(&pool, now).await.into_server_fn()?;
+    let Some(index) = docs.iter().position(|doc| doc.slug == slug) else {
         return Ok(None);
     };
-    let (prev, next) = store.doc_neighbors(&slug, now);
+    let doc = &docs[index];
+    let prev = index.checked_sub(1).map(|i| &docs[i]);
+    let next = docs.get(index + 1);
 
     Ok(Some(DocPage {
         doc: DocDetail {
@@ -326,25 +338,28 @@ pub async fn get_doc(slug: String) -> Result<Option<DocPage>, ServerFnError> {
         },
         prev: prev.map(map_doc_link),
         next: next.map(map_doc_link),
-        sections: map_doc_sections(&store, now),
+        sections: map_doc_sections(&docs),
     }))
 }
 
 /// 读取作品集列表
 #[server]
 pub async fn list_portfolio() -> Result<Vec<PortfolioSummary>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
+    let items = infra::content::list_portfolio(&pool, now).await.into_server_fn()?;
 
-    Ok(store.portfolio(now).into_iter().map(map_portfolio_summary).collect())
+    Ok(items.iter().map(map_portfolio_summary).collect())
 }
 
 /// 读取作品详情
 #[server]
 pub async fn get_portfolio(slug: String) -> Result<Option<PortfolioDetail>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
-    let Some(item) = store.portfolio_item(&slug, now) else {
+    let Some(item) =
+        infra::content::get_portfolio_by_slug(&pool, &slug, now).await.into_server_fn()?
+    else {
         return Ok(None);
     };
 
@@ -365,18 +380,21 @@ pub async fn get_portfolio(slug: String) -> Result<Option<PortfolioDetail>, Serv
 /// 读取开源项目列表
 #[server]
 pub async fn list_open_source() -> Result<Vec<ProjectSummary>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
+    let projects = infra::content::list_projects(&pool, now).await.into_server_fn()?;
 
-    Ok(store.projects(now).into_iter().map(map_project_summary).collect())
+    Ok(projects.iter().map(map_project_summary).collect())
 }
 
 /// 读取开源项目详情
 #[server]
 pub async fn get_open_source(slug: String) -> Result<Option<ProjectDetail>, ServerFnError> {
-    let store = infra::context::content().into_server_fn()?;
+    let pool = infra::context::pool().into_server_fn()?;
     let now = time::OffsetDateTime::now_utc();
-    let Some(project) = store.project(&slug, now) else {
+    let Some(project) =
+        infra::content::get_project_by_slug(&pool, &slug, now).await.into_server_fn()?
+    else {
         return Ok(None);
     };
 
@@ -455,12 +473,9 @@ fn map_doc_link(doc: &domain::Doc) -> DocLink {
 }
 
 #[cfg(feature = "ssr")]
-fn map_doc_sections(
-    store: &infra::content::ContentStore,
-    now: time::OffsetDateTime,
-) -> Vec<DocSection> {
+fn map_doc_sections(docs: &[domain::Doc]) -> Vec<DocSection> {
     let mut sections: Vec<DocSection> = Vec::new();
-    for doc in store.docs(now) {
+    for doc in docs {
         let summary = map_doc_summary(doc);
         match sections.last_mut() {
             Some(section) if section.title == summary.section => section.docs.push(summary),
