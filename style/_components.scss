@@ -26,6 +26,17 @@
   transform: translate(0, 0);
 }
 
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ui-button-danger {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
 .section-header {
   display: grid;
   grid-template-columns: auto 1fr auto;
