@@ -22,10 +22,20 @@ const CONFIG_HEADER: &str = "# 应用配置：修改后重启生效\n\n";
 pub struct AppConfig {
     /// 认证与 JWT 会话配置
     pub auth: AuthConfig,
+    /// 内容目录配置
+    pub content: ContentConfig,
     /// 数据库连接配置
     pub database: DatabaseConfig,
     /// 服务器监听与 TLS 配置
     pub server: ServerConfig,
+}
+
+/// 内容目录配置
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContentConfig {
+    /// Markdown 内容根目录
+    pub dir: String,
 }
 
 /// 认证与 JWT 会话配置
@@ -108,6 +118,14 @@ impl Default for AuthConfig {
         Self {
             jwt_secret: String::new(),
             jwt_ttl_hours: 24,
+        }
+    }
+}
+
+impl Default for ContentConfig {
+    fn default() -> Self {
+        Self {
+            dir: "content".to_string(),
         }
     }
 }
@@ -207,6 +225,10 @@ impl AppConfig {
             return Err(AppError::Config("[auth].jwt_ttl_hours 必须大于 0".to_string()));
         }
 
+        if self.content.dir.trim().is_empty() {
+            return Err(AppError::Config("[content].dir 不能为空".to_string()));
+        }
+
         if self.database.url.trim().is_empty() {
             return Err(AppError::Config("[database].url 不能为空".to_string()));
         }
@@ -303,6 +325,7 @@ mod tests {
     #[test]
     fn missing_sections_fall_back_to_defaults() {
         let parsed: AppConfig = toml::from_str("").unwrap();
+        assert_eq!(parsed.content, ContentConfig::default());
         assert_eq!(parsed.database, DatabaseConfig::default());
         assert_eq!(parsed.server, ServerConfig::default());
         assert_eq!(parsed.auth, AuthConfig::default());

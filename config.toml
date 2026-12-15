@@ -5,6 +5,9 @@
 jwt_secret = ""
 jwt_ttl_hours = 24
 
+[content]
+dir = "content"
+
 [database]
 max_connections = 5
 url = "sqlite:trifingzw.db?mode=rwc"
