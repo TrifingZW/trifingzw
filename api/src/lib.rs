@@ -3,6 +3,7 @@
 //! 本 crate 只承载 RPC 契约与传输无关的 DTO，具体实现位于 `infra`。
 
 pub mod auth;
+pub mod content;
 #[cfg(feature = "ssr")]
 mod error;
 pub mod user;
