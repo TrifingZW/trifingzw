@@ -3,10 +3,15 @@
 mod middleware;
 mod transport;
 
-use std::{fs, net::SocketAddr, path::PathBuf};
+use std::{
+    fs,
+    net::SocketAddr,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
 use axum::Router;
-use infra::{AppConfig, AppError, AppState, auth::Keys, db, telemetry};
+use infra::{AppConfig, AppError, AppState, auth::Keys, content::ContentStore, db, telemetry};
 use leptos::{config::LeptosOptions, prelude::provide_context};
 use leptos_axum::{LeptosRoutes, generate_route_list};
 use tower_http::services::ServeDir;
@@ -29,19 +34,23 @@ async fn main() -> anyhow::Result<()> {
     let pkg_dir =
         PathBuf::from(leptos_options.site_root.as_ref()).join(leptos_options.site_pkg_dir.as_ref());
 
-    // 5) 连接数据库并执行迁移
+    // 5) 加载公开内容索引并构建 JWT 密钥，确保运行期依赖在数据库副作用前完成校验
+    let content = Arc::new(ContentStore::load(Path::new(&config.content.dir))?);
+    let keys = Keys::new(&config.auth.jwt_secret)?;
+
+    // 6) 连接数据库并执行迁移
     let pool = db::connect(&config.database).await?;
 
-    // 6) 构建 JWT 密钥与全局状态
-    let keys = Keys::new(&config.auth.jwt_secret)?;
+    // 7) 构建全局状态
     let state = AppState {
         config,
+        content,
         keys,
         leptos_options: leptos_options.clone(),
         pool,
     };
 
-    // 7) 装配 Leptos 路由与服务端上下文
+    // 8) 装配 Leptos 路由与服务端上下文
     let routes = generate_route_list(app::App);
     let router = Router::new()
         .nest_service("/pkg", ServeDir::new(&pkg_dir).precompressed_gzip().precompressed_br())
@@ -60,7 +69,7 @@ async fn main() -> anyhow::Result<()> {
         .fallback(leptos_axum::file_and_error_handler::<AppState, _>(app::shell))
         .with_state(state.clone());
 
-    // 8) 挂载中间件并启动监听
+    // 9) 挂载中间件并启动监听
     let addr = listen_addr(&state.config, &state.leptos_options)?;
     serve(with_layers(router), addr, &state.config.server).await
 }
