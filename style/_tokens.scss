@@ -1,0 +1,22 @@
+:root {
+  --paper: #f2efe6;
+  --paper-deep: #e6e1d5;
+  --ink: #151515;
+  --ink-soft: #2b2a27;
+  --muted: #6e695f;
+  --signal: #d6281e;
+  --paper-inverse: #faf8f2;
+  --rule: #151515;
+
+  --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Oswald", "Barlow Condensed", "Arial Narrow", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --gutter: clamp(20px, 4vw, 64px);
+  --max-width: 1440px;
+  --line: 1px;
+  --line-heavy: 2px;
+  --angle: -8deg;
+  --header-offset: 96px;
+  --ease: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
