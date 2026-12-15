@@ -1,14 +1,45 @@
 import { expect, test } from "@playwright/test";
 
-test("首页渲染并可交互", async ({ page }) => {
+test("主页渲染站点资料与栏目", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle("TrifingZW");
-  await expect(page.locator("h1")).toHaveText("TrifingZW");
-  await expect(page.locator("p").first()).toHaveText("个人网站");
-  await expect(page.getByRole("button")).toHaveText("点击次数：0");
+  await expect(page.locator("h1.hero-name")).toHaveText("TrifingZW");
+  await expect(page.locator(".hero-bio")).not.toBeEmpty();
+  await expect(page.locator(".home-section")).toHaveCount(4);
+});
 
-  await page.getByRole("button").click();
+test("文章列表与详情可访问", async ({ page }) => {
+  await page.goto("/articles");
 
-  await expect(page.getByRole("button")).toHaveText("点击次数：1");
+  await expect(page).toHaveTitle("文章 | TrifingZW");
+  await expect(page.locator(".content-row").first()).toBeVisible();
+
+  await page.locator(".content-row").first().click();
+  await expect(page.locator("article.detail-page")).toBeVisible();
+  await expect(page.locator(".markdown-body")).toBeVisible();
+});
+
+test("文档、作品集与开源项目页面可访问", async ({ page }) => {
+  await page.goto("/docs");
+  await expect(page.locator(".doc-section").first()).toBeVisible();
+  await page.locator(".content-row").first().click();
+  await expect(page.locator(".docs-nav")).toBeVisible();
+  await expect(page.locator(".markdown-body")).toBeVisible();
+
+  await page.goto("/portfolio");
+  await expect(page.locator(".content-row").first()).toBeVisible();
+  await page.locator(".content-row").first().click();
+  await expect(page.locator("article.detail-page")).toBeVisible();
+
+  await page.goto("/open-source");
+  await expect(page.locator(".content-row").first()).toBeVisible();
+  await page.locator(".content-row").first().click();
+  await expect(page.locator("article.detail-page")).toBeVisible();
+});
+
+test("不存在的路由返回 404 页面", async ({ page }) => {
+  const response = await page.goto("/not-exists");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator(".not-found-code")).toHaveText("404");
 });
