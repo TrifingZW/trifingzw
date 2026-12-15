@@ -8,3 +8,7 @@ version.workspace = true
 [dependencies]
 # Error
 thiserror.workspace = true
+
+# 时间与链接校验
+time.workspace = true
+url.workspace = true

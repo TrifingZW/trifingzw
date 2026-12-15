@@ -8,6 +8,7 @@ version.workspace = true
 [dependencies]
 # 工作空间
 infra = { workspace = true, optional = true }
+domain = { workspace = true, optional = true }
 
 # Leptos 核心
 leptos.workspace = true
@@ -19,7 +20,10 @@ serde.workspace = true
 # 日志与追踪
 tracing = { workspace = true, optional = true }
 
+# 时间
+time = { workspace = true, optional = true }
+
 [features]
 default = []
 hydrate = ["leptos/hydrate"]
-ssr = ["leptos/ssr", "dep:infra", "dep:tracing"]
+ssr = ["leptos/ssr", "dep:infra", "dep:domain", "dep:tracing", "dep:time"]

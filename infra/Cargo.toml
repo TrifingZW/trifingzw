@@ -40,6 +40,10 @@ toml.workspace = true
 # Error
 thiserror.workspace = true
 
+# 内容与 Markdown
+pulldown-cmark.workspace = true
+ammonia.workspace = true
+
 # 其他工具
 time.workspace = true
 uuid.workspace = true
