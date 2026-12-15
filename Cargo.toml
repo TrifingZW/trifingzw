@@ -44,9 +44,9 @@ sqlx = { version = "0.9.1", default-features = false, features = [
 tokio = { version = "1.54.2", features = ["macros", "net", "rt-multi-thread"] }
 
 # 日志与追踪
-tracing = "0.1.44"
+tracing = "0.1.45"
 tracing-appender = "0.2.5"
-tracing-subscriber = { version = "0.3.23", default-features = false, features = [
+tracing-subscriber = { version = "0.3.24", default-features = false, features = [
     "ansi",
     "env-filter",
     "fmt",
