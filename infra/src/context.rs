@@ -1,13 +1,20 @@
+use std::sync::Arc;
+
 use axum::{extract::FromRequestParts, http::request::Parts};
 use domain::DomainError;
 use leptos::context::use_context;
 use leptos_axum::ResponseOptions;
 
-use crate::{auth::Claims, error::AppError, state::AppState};
+use crate::{auth::Claims, content::ContentStore, error::AppError, state::AppState};
 
 /// 取当前请求的应用状态
 pub fn state() -> Result<AppState, AppError> {
     use_context::<AppState>().ok_or_else(|| AppError::Internal("AppState 未注入上下文".to_string()))
+}
+
+/// 取只读内容索引
+pub fn content() -> Result<Arc<ContentStore>, AppError> {
+    Ok(state()?.content.clone())
 }
 
 /// 取响应写入句柄

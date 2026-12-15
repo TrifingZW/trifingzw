@@ -4,6 +4,7 @@
 
 pub mod auth;
 pub mod config;
+pub mod content;
 pub mod context;
 pub mod db;
 pub mod error;

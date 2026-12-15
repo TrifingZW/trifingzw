@@ -17,6 +17,8 @@ pub enum AppError {
     Domain(#[from] DomainError),
     #[error("配置错误：{0}")]
     Config(String),
+    #[error("内容错误：{0}")]
+    Content(String),
     #[error("数据库错误")]
     Database(#[from] sqlx::Error),
     #[error("数据库迁移失败")]
@@ -42,6 +44,7 @@ impl AppError {
                 DomainError::Forbidden => StatusCode::FORBIDDEN,
             },
             Self::Config(_)
+            | Self::Content(_)
             | Self::Database(_)
             | Self::Migration(_)
             | Self::Token(_)
