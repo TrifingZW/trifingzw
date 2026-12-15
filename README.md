@@ -1,6 +1,6 @@
 # TrifingZW
 
-游戏、游戏引擎、AI 与 AI 智能体开发者。
+Game and Game Engine Developer, AI and AI Agent Developer.
 
 <p align="left">
   <img src="assets/tech-stack/rust.svg" width="200" alt="Rust" />

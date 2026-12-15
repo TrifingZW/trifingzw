@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="288" height="176" viewBox="0 0 288 176" role="img" aria-label="Godot">
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 280 168" role="img" aria-label="Godot">
   <title>Godot</title>
-  <path d="M8 8H256L288 40V176H8Z" fill="#478CBF"/>
   <path d="M0 0H248L280 32V168H0Z" fill="#081821" stroke="#478CBF" stroke-width="4"/>
   <path d="M248 0H280V32Z" fill="#478CBF"/>
   <polygon points="280,58 280,168 188,168 236,58" fill="#478CBF" fill-opacity=".14"/>

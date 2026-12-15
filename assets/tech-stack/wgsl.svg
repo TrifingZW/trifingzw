@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="288" height="176" viewBox="0 0 288 176" role="img" aria-label="WGSL">
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 280 168" role="img" aria-label="WGSL">
   <title>WGSL</title>
-  <path d="M8 8H256L288 40V176H8Z" fill="#13B79B"/>
   <path d="M0 0H248L280 32V168H0Z" fill="#061A18" stroke="#13B79B" stroke-width="4"/>
   <path d="M248 0H280V32Z" fill="#13B79B"/>
   <polygon points="280,58 280,168 188,168 236,58" fill="#13B79B" fill-opacity=".14"/>

@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="288" height="176" viewBox="0 0 288 176" role="img" aria-label="WGPU">
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 280 168" role="img" aria-label="WGPU">
   <title>WGPU</title>
-  <path d="M8 8H256L288 40V176H8Z" fill="#FF7A00"/>
   <path d="M0 0H248L280 32V168H0Z" fill="#1A100A" stroke="#FF7A00" stroke-width="4"/>
   <path d="M248 0H280V32Z" fill="#FF7A00"/>
   <polygon points="280,58 280,168 188,168 236,58" fill="#FF7A00" fill-opacity=".14"/>
