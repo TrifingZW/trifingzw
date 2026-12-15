@@ -5,12 +5,18 @@
 mod components;
 mod pages;
 
-use crate::pages::{HomePage, NotFound};
+use crate::{
+    components::{SiteFooter, SiteHeader},
+    pages::{
+        ArticleDetailPage, ArticleListPage, DocDetailPage, DocIndexPage, HomePage, NotFound,
+        OpenSourceDetailPage, OpenSourceListPage, PortfolioDetailPage, PortfolioListPage,
+    },
+};
 use leptos::prelude::*;
 use leptos_meta::{MetaTags, Stylesheet, Title, provide_meta_context};
 use leptos_router::{
-    StaticSegment,
     components::{Route, Router, Routes},
+    path,
 };
 
 /// HTML 文档骨架，由服务端在 SSR 时渲染
@@ -42,11 +48,24 @@ pub fn App() -> impl IntoView {
         <Title text="TrifingZW"/>
 
         <Router>
-            <main>
-                <Routes fallback=|| view! { <NotFound/> }>
-                    <Route path=StaticSegment("") view=HomePage/>
-                </Routes>
-            </main>
+            <div class="site-shell">
+                <a class="skip-link" href="#main-content">"跳到主要内容"</a>
+                <SiteHeader/>
+                <main id="main-content" class="site-main">
+                    <Routes fallback=|| view! { <NotFound/> }>
+                        <Route path=path!("") view=HomePage/>
+                        <Route path=path!("articles") view=ArticleListPage/>
+                        <Route path=path!("articles/:slug") view=ArticleDetailPage/>
+                        <Route path=path!("docs") view=DocIndexPage/>
+                        <Route path=path!("docs/:slug") view=DocDetailPage/>
+                        <Route path=path!("portfolio") view=PortfolioListPage/>
+                        <Route path=path!("portfolio/:slug") view=PortfolioDetailPage/>
+                        <Route path=path!("open-source") view=OpenSourceListPage/>
+                        <Route path=path!("open-source/:slug") view=OpenSourceDetailPage/>
+                    </Routes>
+                </main>
+                <SiteFooter/>
+            </div>
         </Router>
     }
 }
