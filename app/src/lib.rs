@@ -3,10 +3,17 @@
 //! 应用层：装配页面、元信息与路由。
 
 mod components;
+mod console;
 mod pages;
 
 use crate::{
-    components::{SiteFooter, SiteHeader},
+    components::PublicLayout,
+    console::{
+        ConsoleArticleEditorPage, ConsoleArticleListPage, ConsoleDashboardPage,
+        ConsoleDocEditorPage, ConsoleDocListPage, ConsoleLayout, ConsoleLoginPage,
+        ConsoleOpenSourceEditorPage, ConsoleOpenSourceListPage, ConsolePortfolioEditorPage,
+        ConsolePortfolioListPage, ConsoleSitePage,
+    },
     pages::{
         ArticleDetailPage, ArticleListPage, DocDetailPage, DocIndexPage, HomePage, NotFound,
         OpenSourceDetailPage, OpenSourceListPage, PortfolioDetailPage, PortfolioListPage,
@@ -15,7 +22,8 @@ use crate::{
 use leptos::prelude::*;
 use leptos_meta::{MetaTags, Stylesheet, Title, provide_meta_context};
 use leptos_router::{
-    components::{Route, Router, Routes},
+    SsrMode,
+    components::{ParentRoute, Route, Router, Routes},
     path,
 };
 
@@ -48,24 +56,37 @@ pub fn App() -> impl IntoView {
         <Title text="TrifingZW"/>
 
         <Router>
-            <div class="site-shell">
-                <a class="skip-link" href="#main-content">"跳到主要内容"</a>
-                <SiteHeader/>
-                <main id="main-content" class="site-main">
-                    <Routes fallback=|| view! { <NotFound/> }>
-                        <Route path=path!("") view=HomePage/>
-                        <Route path=path!("articles") view=ArticleListPage/>
-                        <Route path=path!("articles/:slug") view=ArticleDetailPage/>
-                        <Route path=path!("docs") view=DocIndexPage/>
-                        <Route path=path!("docs/:slug") view=DocDetailPage/>
-                        <Route path=path!("portfolio") view=PortfolioListPage/>
-                        <Route path=path!("portfolio/:slug") view=PortfolioDetailPage/>
-                        <Route path=path!("open-source") view=OpenSourceListPage/>
-                        <Route path=path!("open-source/:slug") view=OpenSourceDetailPage/>
-                    </Routes>
-                </main>
-                <SiteFooter/>
-            </div>
+            <Routes fallback=|| view! { <NotFound/> }>
+                <ParentRoute path=path!("") view=PublicLayout ssr=SsrMode::Async>
+                    <Route path=path!("") view=HomePage/>
+                    <Route path=path!("articles") view=ArticleListPage/>
+                    <Route path=path!("articles/:slug") view=ArticleDetailPage/>
+                    <Route path=path!("docs") view=DocIndexPage/>
+                    <Route path=path!("docs/:slug") view=DocDetailPage/>
+                    <Route path=path!("portfolio") view=PortfolioListPage/>
+                    <Route path=path!("portfolio/:slug") view=PortfolioDetailPage/>
+                    <Route path=path!("open-source") view=OpenSourceListPage/>
+                    <Route path=path!("open-source/:slug") view=OpenSourceDetailPage/>
+                </ParentRoute>
+
+                <Route path=path!("console/login") view=ConsoleLoginPage/>
+                <ParentRoute path=path!("console") view=ConsoleLayout ssr=SsrMode::Async>
+                    <Route path=path!("") view=ConsoleDashboardPage/>
+                    <Route path=path!("articles") view=ConsoleArticleListPage/>
+                    <Route path=path!("articles/new") view=ConsoleArticleEditorPage/>
+                    <Route path=path!("articles/:id") view=ConsoleArticleEditorPage/>
+                    <Route path=path!("docs") view=ConsoleDocListPage/>
+                    <Route path=path!("docs/new") view=ConsoleDocEditorPage/>
+                    <Route path=path!("docs/:id") view=ConsoleDocEditorPage/>
+                    <Route path=path!("portfolio") view=ConsolePortfolioListPage/>
+                    <Route path=path!("portfolio/new") view=ConsolePortfolioEditorPage/>
+                    <Route path=path!("portfolio/:id") view=ConsolePortfolioEditorPage/>
+                    <Route path=path!("open-source") view=ConsoleOpenSourceListPage/>
+                    <Route path=path!("open-source/new") view=ConsoleOpenSourceEditorPage/>
+                    <Route path=path!("open-source/:id") view=ConsoleOpenSourceEditorPage/>
+                    <Route path=path!("site") view=ConsoleSitePage/>
+                </ParentRoute>
+            </Routes>
         </Router>
     }
 }

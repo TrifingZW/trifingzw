@@ -1,5 +1,20 @@
 use leptos::prelude::*;
-use leptos_router::components::A;
+use leptos_router::components::{A, Outlet};
+
+/// 公开站点布局
+#[component]
+pub fn PublicLayout() -> impl IntoView {
+    view! {
+        <div class="site-shell">
+            <a class="skip-link" href="#main-content">"跳到主要内容"</a>
+            <SiteHeader/>
+            <main id="main-content" class="site-main">
+                <Outlet/>
+            </main>
+            <SiteFooter/>
+        </div>
+    }
+}
 
 /// 顶部品牌与主导航
 #[component]
