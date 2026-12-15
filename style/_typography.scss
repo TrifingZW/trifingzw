@@ -7,54 +7,94 @@ body {
 .hero-kicker,
 .content-row-tags,
 .footer-note,
-.footer-index {
+.footer-index,
+.nav-index {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
+}
+
+.page-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--signal-deep);
+}
+
+.page-kicker::before {
+  content: "";
+  width: 26px;
+  height: var(--stroke-heavy);
+  background: currentColor;
+}
+
+.hero-kicker {
+  color: var(--ink);
 }
 
 .meta-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
-  margin-top: 24px;
+  gap: 12px 40px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: var(--stroke-hair) solid currentColor;
 }
 
 .meta-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .meta-item dt {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .meta-item dd {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--ink);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+.page-header .meta-item dt {
+  color: rgba(246, 241, 230, 0.55);
+}
+
+.page-header .meta-item dd {
+  color: var(--paper-inverse);
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
-  border-bottom: var(--line-heavy) solid currentColor;
-  padding-bottom: 2px;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: var(--stroke) solid currentColor;
   font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: color var(--ease), transform var(--ease);
+  transition: color var(--ease), gap var(--ease);
+}
+
+.text-link::after {
+  content: "→";
+  color: var(--signal);
+  transition: transform var(--ease);
 }
 
 .text-link:hover {
-  color: var(--signal);
+  color: var(--signal-deep);
+}
+
+.text-link:hover::after {
   transform: translateX(4px);
 }

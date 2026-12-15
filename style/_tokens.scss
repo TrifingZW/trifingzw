@@ -1,22 +1,35 @@
 :root {
-  --paper: #f2efe6;
-  --paper-deep: #e6e1d5;
-  --ink: #151515;
-  --ink-soft: #2b2a27;
-  --muted: #6e695f;
-  --signal: #d6281e;
-  --paper-inverse: #faf8f2;
-  --rule: #151515;
+  --paper: #ece6d9;
+  --paper-raised: #f6f1e6;
+  --paper-deep: #d6cec0;
+  --ink: #11100e;
+  --ink-soft: #2a2722;
+  --muted: #6c655a;
+  --signal: #e13b2d;
+  --signal-deep: #b42217;
+  --paper-inverse: #f6f1e6;
+  --rule: #11100e;
 
   --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: "Oswald", "Barlow Condensed", "Arial Narrow", "Noto Sans SC", sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-display: "Archivo Black", "Oswald", "Barlow Condensed", "Arial Narrow",
+    "Noto Sans SC", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 
-  --gutter: clamp(20px, 4vw, 64px);
-  --max-width: 1440px;
-  --line: 1px;
-  --line-heavy: 2px;
-  --angle: -8deg;
-  --header-offset: 96px;
-  --ease: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(18px, 4.5vw, 80px);
+  --max-width: 1480px;
+  --grid-gap: clamp(16px, 2.4vw, 36px);
+
+  --stroke-hair: 1px;
+  --stroke: 2px;
+  --stroke-heavy: 4px;
+
+  --cut: 16px;
+  --cut-lg: 30px;
+  --angle: -14deg;
+  --angle-soft: 7deg;
+  --offset: 12px;
+  --offset-lg: 20px;
+
+  --header-height: 84px;
+  --ease: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }

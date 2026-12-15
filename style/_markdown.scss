@@ -1,97 +1,123 @@
 .markdown-body {
-  max-width: 72ch;
-  font-size: 1.05rem;
-  line-height: 1.85;
+  max-width: 70ch;
   color: var(--ink);
+  font-size: 1.04rem;
+  line-height: 1.82;
 }
 
 .markdown-body > * + * {
-  margin-top: 1.2em;
+  margin-top: 1.25em;
 }
 
 .markdown-body h1,
 .markdown-body h2 {
-  margin-top: 2em;
-  padding-bottom: 8px;
-  border-bottom: var(--line-heavy) solid var(--rule);
+  position: relative;
+  margin-top: 2.1em;
+  padding-bottom: 12px;
+  border-bottom: var(--stroke-heavy) solid var(--rule);
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
+.markdown-body h1::before,
+.markdown-body h2::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 12px;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%);
+  vertical-align: 0.08em;
+}
+
 .markdown-body h1 {
-  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
 }
 
 .markdown-body h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
 }
 
 .markdown-body h3 {
-  margin-top: 1.8em;
-  padding-left: 12px;
-  border-left: 4px solid var(--signal);
-  font-size: 1.25rem;
-  font-weight: 700;
+  margin-top: 1.9em;
+  padding-left: 14px;
+  border-left: 8px solid var(--signal);
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .markdown-body h4 {
-  margin-top: 1.6em;
+  margin-top: 1.7em;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .markdown-body a {
-  color: var(--signal);
+  color: var(--signal-deep);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 
 .markdown-body strong {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .markdown-body ul,
 .markdown-body ol {
-  padding-left: 1.4em;
+  padding-left: 1.45em;
 }
 
 .markdown-body ul {
   list-style-type: square;
 }
 
+.markdown-body ul li::marker {
+  color: var(--signal);
+}
+
 .markdown-body ol {
   list-style-type: decimal;
 }
 
+.markdown-body ol li::marker {
+  color: var(--signal);
+  font-family: var(--font-mono);
+}
+
 .markdown-body li + li {
-  margin-top: 0.4em;
+  margin-top: 0.45em;
 }
 
 .markdown-body blockquote {
   margin-left: 0;
-  padding: 8px 0 8px 20px;
-  border-left: 4px solid var(--signal);
-  background: var(--paper-deep);
-  color: var(--ink-soft);
+  padding: 22px 24px;
+  border-left: 10px solid var(--signal);
+  background: var(--ink);
+  box-shadow: 8px 8px 0 var(--signal);
+  color: var(--paper-inverse);
 }
 
 .markdown-body code {
   padding: 2px 6px;
-  border: var(--line) solid rgba(21, 21, 21, 0.2);
+  border: var(--stroke-hair) solid rgba(17, 16, 14, 0.28);
   background: var(--paper-deep);
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
 }
 
 .markdown-body pre {
   overflow-x: auto;
-  padding: 20px;
-  border-left: 4px solid var(--signal);
+  padding: 22px;
+  border-left: 10px solid var(--signal);
   background: var(--ink);
+  box-shadow: 8px 8px 0 var(--paper-deep);
   color: var(--paper-inverse);
 }
 
@@ -105,12 +131,13 @@
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
+  border: var(--stroke) solid var(--ink);
 }
 
 .markdown-body th,
 .markdown-body td {
-  padding: 10px 12px;
-  border: var(--line) solid var(--rule);
+  padding: 11px 13px;
+  border: var(--stroke-hair) solid var(--rule);
   text-align: left;
 }
 
@@ -118,17 +145,18 @@
   background: var(--ink);
   color: var(--paper-inverse);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .markdown-body img {
-  border: var(--line) solid var(--rule);
+  border: var(--stroke-heavy) solid var(--ink);
+  box-shadow: var(--offset) var(--offset) 0 var(--signal);
 }
 
 .markdown-body hr {
-  margin: 2em 0;
+  margin: 2.2em 0;
   border: 0;
-  border-top: var(--line-heavy) solid var(--rule);
+  border-top: var(--stroke-heavy) solid var(--rule);
 }
