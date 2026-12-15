@@ -38,8 +38,30 @@ test("文档、作品集与开源项目页面可访问", async ({ page }) => {
   await expect(page.locator("article.detail-page")).toBeVisible();
 });
 
-test("不存在的路由返回 404 页面", async ({ page }) => {
+test("不存在的路由与内容返回 404 页面", async ({ page }) => {
   const response = await page.goto("/not-exists");
   expect(response?.status()).toBe(404);
   await expect(page.locator(".not-found-code")).toHaveText("404");
+
+  const article = await page.goto("/articles/not-exists");
+  expect(article?.status()).toBe(404);
+  await expect(page.locator(".not-found-code")).toHaveText("404");
+});
+
+test("控制台未登录时展示登录入口", async ({ page }) => {
+  await page.goto("/console");
+  await expect(page.locator(".console-login-form")).toBeVisible();
+});
+
+test("管理员登录后可访问控制台", async ({ page }) => {
+  await page.goto("/console/login");
+  await page.getByLabel("用户名").fill("admin");
+  await page.getByLabel("密码").fill("admin123");
+  await page.getByRole("button", { name: "登录" }).click();
+
+  await expect(page.locator(".console-shell")).toBeVisible();
+  await expect(page.locator(".console-stats")).toBeVisible();
+
+  await page.goto("/console/articles");
+  await expect(page.locator(".console-table-row").first()).toBeVisible();
 });
