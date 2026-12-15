@@ -12,7 +12,7 @@ pub fn Button(
     children: Children,
 ) -> impl IntoView {
     view! {
-        <button type="button" on:click=move |_| {
+        <button class="ui-button" type="button" on:click=move |_| {
             if let Some(on_click) = on_click {
                 on_click.run(());
             }
