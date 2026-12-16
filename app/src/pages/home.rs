@@ -37,7 +37,17 @@ fn HomeView(data: HomeContent) -> impl IntoView {
         <Meta name="description" content=site.headline.clone()/>
 
         <section class="hero">
-            <div class="hero-plane" aria-hidden="true"></div>
+            <svg
+                class="hero-lines"
+                viewBox="0 0 1440 900"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <line class="hero-line hero-line-ink-3" x1="837" y1="900" x2="1440" y2="151"/>
+                <polygon class="hero-slash-red" points="860,900 1010,900 1440,366 1440,180"/>
+                <line class="hero-line hero-line-signal-thin" x1="1034" y1="900" x2="1440" y2="396"/>
+            </svg>
             <div class="hero-content">
                 <p class="hero-kicker">{site.headline.clone()}</p>
                 <h1 class="hero-name">{site.name.clone()}</h1>
