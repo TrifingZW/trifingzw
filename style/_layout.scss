@@ -111,13 +111,13 @@
   padding-inline: clamp(10px, 1.6vw, 20px);
   border-color: var(--ink);
   background: var(--paper-raised);
-  box-shadow: 5px 5px 0 var(--signal);
+  box-shadow: var(--shadow-soft);
 }
 
 .site-header.is-menu-open .header-inner {
   border-color: var(--ink);
   background: var(--paper-raised);
-  box-shadow: 5px 5px 0 var(--signal);
+  box-shadow: var(--shadow-soft);
 }
 
 .header-inner > .brand,
@@ -210,12 +210,6 @@
   font-size: 0.38rem;
   letter-spacing: 0.16em;
   white-space: nowrap;
-  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.site-header.is-floating .brand-tagline {
-  opacity: 0;
-  transform: translateY(4px);
 }
 
 .site-nav {
@@ -347,17 +341,7 @@
   font-size: 0.38rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: color 240ms ease, opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.site-header.is-floating .nav-label-en {
-  opacity: 0;
-  transform: translateY(3px);
-}
-
-.site-nav.is-open .nav-label-en {
-  opacity: 1;
-  transform: none;
+  transition: color 240ms ease;
 }
 
 .nav-link[aria-current="page"] .nav-label-en {
@@ -693,8 +677,6 @@
 
   .header-inner,
   .brand-mark,
-  .brand-tagline,
-  .nav-label-en,
   .site-nav.is-open .site-nav-list li {
     transition: none;
     animation: none;
