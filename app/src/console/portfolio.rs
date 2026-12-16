@@ -1,7 +1,7 @@
 use api::{
     console::{
         PortfolioAdmin, PortfolioInput, console_create_portfolio, console_delete_portfolio,
-        console_get_portfolio, console_preview_markdown, console_update_portfolio,
+        console_get_portfolio, console_update_portfolio,
     },
     content::ExternalLinkDto,
 };
@@ -15,9 +15,9 @@ use leptos_router::{
 
 use super::{
     error_text,
-    fields::{CheckboxField, TextAreaField, TextField},
+    fields::{CheckboxField, MarkdownEditorField, TextAreaField, TextField},
 };
-use crate::components::{ErrorState, MarkdownBody};
+use crate::components::ErrorState;
 
 fn empty_portfolio() -> PortfolioAdmin {
     PortfolioAdmin {
@@ -115,7 +115,6 @@ fn PortfolioEditorForm(
     let message = RwSignal::new(Option::<String>::None);
     let error = RwSignal::new(Option::<String>::None);
     let pending = RwSignal::new(false);
-    let preview_html = RwSignal::new(Option::<String>::None);
     let delete_confirm = RwSignal::new(false);
     let navigate = use_navigate();
 
@@ -193,6 +192,7 @@ fn PortfolioEditorForm(
     let save_form = do_save;
     let save_publish = do_save;
     let save_unpublish = do_save;
+    let on_save = Callback::new(move |_: ()| save_form(None));
 
     view! {
         <header class="console-page-header">
@@ -222,36 +222,7 @@ fn PortfolioEditorForm(
                     />
                     <TextField label="标题" value=title_value required=true/>
                     <TextField label="摘要" value=summary required=true/>
-                    <TextAreaField label="正文（Markdown）" value=body rows=20/>
-                    <div class="editor-preview">
-                        <button
-                            class="console-action"
-                            type="button"
-                            on:click=move |_| {
-                                let body = body.get_untracked();
-                                spawn_local(async move {
-                                    match console_preview_markdown(body).await {
-                                        Ok(html) => preview_html.set(Some(html)),
-                                        Err(err) => error
-                                            .set(Some(format!("预览失败：{}", error_text(err)))),
-                                    }
-                                });
-                            }
-                        >
-                            "渲染预览"
-                        </button>
-                        {move || {
-                            preview_html
-                                .get()
-                                .map(|html| {
-                                    view! {
-                                        <div class="console-preview">
-                                            <MarkdownBody html=html/>
-                                        </div>
-                                    }
-                                })
-                        }}
-                    </div>
+                    <MarkdownEditorField value=body on_save=on_save/>
                 </div>
                 <aside class="console-editor-side">
                     <TextField label="时间描述" value=period hint="例如 2024 或 2023 - 2024"/>

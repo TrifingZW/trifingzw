@@ -500,26 +500,6 @@
   margin-top: 6px;
 }
 
-.editor-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 20px;
-  border-top: var(--stroke-heavy) solid var(--rule);
-}
-
-.console-preview {
-  max-height: 540px;
-  overflow: auto;
-  padding: 22px;
-  border: var(--stroke-heavy) solid var(--ink);
-  background: var(--paper-inverse);
-  box-shadow: var(--offset) var(--offset) 0 var(--signal);
-}
-
-.console-preview .markdown-body {
-  max-width: none;
-}
 
 .editor-danger {
   display: flex;

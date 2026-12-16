@@ -681,14 +681,6 @@ pub async fn console_save_site_profile(
     Ok(map_site_profile(&saved))
 }
 
-/// Markdown 预览
-#[server]
-pub async fn console_preview_markdown(body: String) -> Result<String, ServerFnError> {
-    ensure_admin().await?;
-
-    Ok(infra::content::render_markdown(&body))
-}
-
 #[cfg(feature = "ssr")]
 async fn ensure_admin() -> Result<(), ServerFnError> {
     infra::context::require_admin().await.into_server_fn()?;

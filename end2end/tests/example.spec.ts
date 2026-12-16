@@ -65,3 +65,20 @@ test("管理员登录后可访问控制台", async ({ page }) => {
   await page.goto("/console/articles");
   await expect(page.locator(".console-table-row").first()).toBeVisible();
 });
+
+test("管理员可使用 Markdown 工作台与沉浸模式", async ({ page }) => {
+  await page.goto("/console/login");
+  await page.getByLabel("用户名").fill("admin");
+  await page.getByLabel("密码").fill("admin123");
+  await page.getByRole("button", { name: "登录" }).click();
+
+  await page.goto("/console/articles/1");
+  await expect(page.locator(".md-workbench .cm-editor")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".md-preview")).not.toBeEmpty();
+
+  await page.locator(".md-tool").filter({ hasText: /^沉浸$/ }).click();
+  await expect(page.locator(".md-workbench")).toHaveClass(/is-immersive/);
+
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".md-workbench")).not.toHaveClass(/is-immersive/);
+});

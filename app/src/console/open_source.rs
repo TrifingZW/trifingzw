@@ -1,6 +1,6 @@
 use api::console::{
     ProjectAdmin, ProjectInput, console_create_open_source, console_delete_open_source,
-    console_get_open_source, console_preview_markdown, console_update_open_source,
+    console_get_open_source, console_update_open_source,
 };
 use leptos::{prelude::*, task::spawn_local};
 use leptos_meta::Title;
@@ -12,9 +12,9 @@ use leptos_router::{
 
 use super::{
     error_text,
-    fields::{CheckboxField, TextAreaField, TextField},
+    fields::{CheckboxField, MarkdownEditorField, TextField},
 };
-use crate::components::{ErrorState, MarkdownBody};
+use crate::components::ErrorState;
 
 fn empty_project() -> ProjectAdmin {
     ProjectAdmin {
@@ -97,7 +97,6 @@ fn ProjectEditorForm(
     let message = RwSignal::new(Option::<String>::None);
     let error = RwSignal::new(Option::<String>::None);
     let pending = RwSignal::new(false);
-    let preview_html = RwSignal::new(Option::<String>::None);
     let delete_confirm = RwSignal::new(false);
     let navigate = use_navigate();
 
@@ -181,6 +180,7 @@ fn ProjectEditorForm(
     let save_form = do_save;
     let save_publish = do_save;
     let save_unpublish = do_save;
+    let on_save = Callback::new(move |_: ()| save_form(None));
 
     view! {
         <header class="console-page-header">
@@ -210,36 +210,7 @@ fn ProjectEditorForm(
                     />
                     <TextField label="项目名称" value=name required=true/>
                     <TextField label="摘要" value=summary required=true/>
-                    <TextAreaField label="正文（Markdown）" value=body rows=20/>
-                    <div class="editor-preview">
-                        <button
-                            class="console-action"
-                            type="button"
-                            on:click=move |_| {
-                                let body = body.get_untracked();
-                                spawn_local(async move {
-                                    match console_preview_markdown(body).await {
-                                        Ok(html) => preview_html.set(Some(html)),
-                                        Err(err) => error
-                                            .set(Some(format!("预览失败：{}", error_text(err)))),
-                                    }
-                                });
-                            }
-                        >
-                            "渲染预览"
-                        </button>
-                        {move || {
-                            preview_html
-                                .get()
-                                .map(|html| {
-                                    view! {
-                                        <div class="console-preview">
-                                            <MarkdownBody html=html/>
-                                        </div>
-                                    }
-                                })
-                        }}
-                    </div>
+                    <MarkdownEditorField value=body on_save=on_save/>
                 </div>
                 <aside class="console-editor-side">
                     <TextField label="仓库地址" value=repo_url required=true/>
