@@ -4,11 +4,7 @@ use api::{
 };
 use leptos::{prelude::*, task::spawn_local};
 use leptos_meta::Title;
-use leptos_router::{
-    NavigateOptions,
-    components::{A, Outlet},
-    hooks::use_navigate,
-};
+use leptos_router::{NavigateOptions, components::A, hooks::use_navigate};
 
 /// 控制台登录页
 #[component]
@@ -27,16 +23,17 @@ pub fn ConsoleLoginPage() -> impl IntoView {
 
 /// 控制台布局与访问守卫
 #[component]
-pub fn ConsoleLayout() -> impl IntoView {
+pub fn ConsoleLayout(children: ChildrenFn) -> impl IntoView {
     let session = Resource::new(|| (), |_| get_current_user());
 
     view! {
         <Suspense fallback=|| view! { <p class="loading">"验证会话…"</p> }>
             {move || {
+                let children = children.clone();
                 Suspend::new(async move {
                     match session.await {
                         Ok(CurrentUser { username, role }) if role == "admin" => {
-                            view! { <ConsoleShell username=username/> }.into_any()
+                            view! { <ConsoleShell username=username>{children()}</ConsoleShell> }.into_any()
                         }
                         Ok(_) => view! { <ConsoleForbidden/> }.into_any(),
                         Err(_) => {
@@ -62,6 +59,7 @@ fn ConsoleShell(
     /// 当前管理员用户名
     #[prop(into)]
     username: String,
+    children: Children,
 ) -> impl IntoView {
     let navigate = use_navigate();
     let on_logout = move |_| {
@@ -131,9 +129,7 @@ fn ConsoleShell(
                     </button>
                 </div>
             </aside>
-            <div class="console-main">
-                <Outlet/>
-            </div>
+            <div class="console-main">{children()}</div>
         </div>
     }
 }

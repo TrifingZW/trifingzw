@@ -23,7 +23,7 @@ use leptos::prelude::*;
 use leptos_meta::{MetaTags, Stylesheet, Title, provide_meta_context};
 use leptos_router::{
     SsrMode,
-    components::{ParentRoute, Route, Router, Routes},
+    components::{FlatRoutes, Route, Router},
     path,
 };
 
@@ -50,43 +50,140 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
 #[component]
 pub fn App() -> impl IntoView {
     provide_meta_context();
+    let is_routing = RwSignal::new(false);
 
     view! {
         <Stylesheet id="leptos" href="/pkg/trifingzw.css"/>
         <Title text="TrifingZW"/>
 
-        <Router>
-            <Routes fallback=|| view! { <NotFound/> }>
-                <ParentRoute path=path!("") view=PublicLayout ssr=SsrMode::Async>
-                    <Route path=path!("") view=HomePage/>
-                    <Route path=path!("articles") view=ArticleListPage/>
-                    <Route path=path!("articles/:slug") view=ArticleDetailPage/>
-                    <Route path=path!("docs") view=DocIndexPage/>
-                    <Route path=path!("docs/:slug") view=DocDetailPage/>
-                    <Route path=path!("portfolio") view=PortfolioListPage/>
-                    <Route path=path!("portfolio/:slug") view=PortfolioDetailPage/>
-                    <Route path=path!("open-source") view=OpenSourceListPage/>
-                    <Route path=path!("open-source/:slug") view=OpenSourceDetailPage/>
-                </ParentRoute>
+        <Router set_is_routing=is_routing>
+            <div class="route-progress" class:is-active=move || is_routing.get()></div>
+            <FlatRoutes
+                fallback=|| view! { <PublicLayout><NotFound/></PublicLayout> }
+                transition=true
+            >
+                <Route
+                    path=path!("")
+                    view=|| view! { <PublicLayout><HomePage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("articles")
+                    view=|| view! { <PublicLayout><ArticleListPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("articles/:slug")
+                    view=|| view! { <PublicLayout><ArticleDetailPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("docs")
+                    view=|| view! { <PublicLayout><DocIndexPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("docs/:slug")
+                    view=|| view! { <PublicLayout><DocDetailPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("portfolio")
+                    view=|| view! { <PublicLayout><PortfolioListPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("portfolio/:slug")
+                    view=|| view! { <PublicLayout><PortfolioDetailPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("open-source")
+                    view=|| view! { <PublicLayout><OpenSourceListPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("open-source/:slug")
+                    view=|| view! { <PublicLayout><OpenSourceDetailPage/></PublicLayout> }
+                    ssr=SsrMode::Async
+                />
 
-                <Route path=path!("console/login") view=ConsoleLoginPage/>
-                <ParentRoute path=path!("console") view=ConsoleLayout ssr=SsrMode::Async>
-                    <Route path=path!("") view=ConsoleDashboardPage/>
-                    <Route path=path!("articles") view=ConsoleArticleListPage/>
-                    <Route path=path!("articles/new") view=ConsoleArticleEditorPage/>
-                    <Route path=path!("articles/:id") view=ConsoleArticleEditorPage/>
-                    <Route path=path!("docs") view=ConsoleDocListPage/>
-                    <Route path=path!("docs/new") view=ConsoleDocEditorPage/>
-                    <Route path=path!("docs/:id") view=ConsoleDocEditorPage/>
-                    <Route path=path!("portfolio") view=ConsolePortfolioListPage/>
-                    <Route path=path!("portfolio/new") view=ConsolePortfolioEditorPage/>
-                    <Route path=path!("portfolio/:id") view=ConsolePortfolioEditorPage/>
-                    <Route path=path!("open-source") view=ConsoleOpenSourceListPage/>
-                    <Route path=path!("open-source/new") view=ConsoleOpenSourceEditorPage/>
-                    <Route path=path!("open-source/:id") view=ConsoleOpenSourceEditorPage/>
-                    <Route path=path!("site") view=ConsoleSitePage/>
-                </ParentRoute>
-            </Routes>
+                <Route
+                    path=path!("console/login")
+                    view=ConsoleLoginPage
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console")
+                    view=|| view! { <ConsoleLayout><ConsoleDashboardPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/articles")
+                    view=|| view! { <ConsoleLayout><ConsoleArticleListPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/articles/new")
+                    view=|| view! { <ConsoleLayout><ConsoleArticleEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/articles/:id")
+                    view=|| view! { <ConsoleLayout><ConsoleArticleEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/docs")
+                    view=|| view! { <ConsoleLayout><ConsoleDocListPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/docs/new")
+                    view=|| view! { <ConsoleLayout><ConsoleDocEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/docs/:id")
+                    view=|| view! { <ConsoleLayout><ConsoleDocEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/portfolio")
+                    view=|| view! { <ConsoleLayout><ConsolePortfolioListPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/portfolio/new")
+                    view=|| view! { <ConsoleLayout><ConsolePortfolioEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/portfolio/:id")
+                    view=|| view! { <ConsoleLayout><ConsolePortfolioEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/open-source")
+                    view=|| view! { <ConsoleLayout><ConsoleOpenSourceListPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/open-source/new")
+                    view=|| view! { <ConsoleLayout><ConsoleOpenSourceEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/open-source/:id")
+                    view=|| view! { <ConsoleLayout><ConsoleOpenSourceEditorPage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+                <Route
+                    path=path!("console/site")
+                    view=|| view! { <ConsoleLayout><ConsoleSitePage/></ConsoleLayout> }
+                    ssr=SsrMode::Async
+                />
+            </FlatRoutes>
         </Router>
     }
 }
